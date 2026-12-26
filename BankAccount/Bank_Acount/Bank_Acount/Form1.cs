@@ -22,12 +22,10 @@ namespace Bank_Acount
         {
             try
             {
-                //create connection using sqlConnection
                 SqlConnection con = new SqlConnection(constring);
                 con.Open();
                 String query;
 
-                //checking if date Empty using getdatemethod
                 if (txtdatecreated.Text == "")
                 {
                     query = "insert into Acounts(fullname, Deposit,DateOfCreatedAcount) values(@fullname, @Deposit,GETDATE())";
@@ -36,7 +34,6 @@ namespace Bank_Acount
                     query = "insert into Acounts(fullname, Deposit,DateOfCreatedAcount) values(@fullname, @Deposit,@DateOfCreatedAcount)";
                 }
 
-                //create sql commond
                 SqlCommand command = new SqlCommand(query, con);
                 command.Parameters.AddWithValue("@Fullname", txtname.Text);
                 command.Parameters.AddWithValue("@Deposit", txtdeposit.Text);
@@ -59,15 +56,12 @@ namespace Bank_Acount
         {
             try
             {
-                //create connection
                 SqlConnection con = new SqlConnection(constring);
                 con.Open();
 
-                //create query
                 String query;
                 query = "update Acounts set FullName = @fullname , Deposit= @Deposit ,DateOfCreatedAcount=@DateOfCreatedAcount where AcountID = @AcountID";
 
-                //create sql commond
                 SqlCommand comand = new SqlCommand(query, con);
                 comand.Parameters.AddWithValue("@Fullname", txtname.Text);
                 comand.Parameters.AddWithValue("@Deposit", txtdeposit.Text);
@@ -97,11 +91,9 @@ namespace Bank_Acount
         {
             try
             {
-                //create sql connection
                 SqlConnection con = new SqlConnection(constring);
                 con.Open();
 
-                //create query
                 string query = "delete Acounts where AcountId = @AcountId ";
                 SqlCommand comand = new SqlCommand(query, con);
                 comand.Parameters.AddWithValue("@AcountId", txtid.Text);
@@ -126,13 +118,11 @@ namespace Bank_Acount
 
         private void btnclear_Click(object sender, EventArgs e)
         {
-            //clearing text box
             txtname.Clear();
             txtid.Clear();
             txtdeposit.Clear();
             txtdatecreated.Clear();
 
-            //clearing label
             lblresult.Text = "";
         }
 
@@ -141,18 +131,15 @@ namespace Bank_Acount
             try
             {
 
-                //craete connection
                 SqlConnection con = new SqlConnection(constring);
                 con.Open();
 
-                //create query
                 String query = "select count(*) from Acounts";
                 SqlCommand command = new SqlCommand(query, con);
 
                 int total = (int)command.ExecuteScalar();
                 lblresult.Text = total.ToString();
 
-                //close connection
                 con.Close();
 
             }
@@ -167,19 +154,15 @@ namespace Bank_Acount
             try
             {
 
-                //craete connection
                 SqlConnection con = new SqlConnection(constring);
 
-                //craete query
                 String query;
                 query = "select * from Acounts";
 
-                //create sql addapter
                 SqlDataAdapter add = new SqlDataAdapter(query, con);
                 DataSet ds = new DataSet();
                 add.Fill(ds);
 
-                //dispaly to datagrideview
                 dataGridView1.DataSource = ds.Tables[0];
             }
             catch (Exception ex)
